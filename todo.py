@@ -14,7 +14,15 @@ def list_tasks():
         status = "✔" if task["done"] else "✘"
         print(f"{idx}. [{status}] {task['title']}")
 
+def complete_task(index):
+    if 0 <= index < len(tasks):
+        tasks[index]["done"] = True
+        print(f"Đã hoàn thành: {tasks[index]['title']}")
+    else:
+        print("Số thứ tự công việc không hợp lệ.")
+
 if __name__ == "__main__":
     add_task("Học quy trình Git & GitHub")
     add_task("Hoàn thành bài tập 4 nhánh")
+    complete_task(0)
     list_tasks()
