@@ -21,8 +21,29 @@ def complete_task(index):
     else:
         print("Số thứ tự công việc không hợp lệ.")
 
+def delete_task(index):
+    if 0 <= index < len(tasks):
+        removed = tasks.pop(index)
+        print(f"Đã xóa công việc: {removed['title']}")
+    else:
+        print("Số thứ tự công việc không hợp lệ.")
+
+def main():
+    while True:
+        print("\n1. Thêm | 2. Xem | 3. Hoàn thành | 4. Xóa | 0. Thoát")
+        choice = input("Chọn chức năng: ")
+        if choice == "1":
+            add_task(input("Nhập tên công việc: "))
+        elif choice == "2":
+            list_tasks()
+        elif choice == "3":
+            complete_task(int(input("Nhập số thứ tự cần hoàn thành: ")) - 1)
+        elif choice == "4":
+            delete_task(int(input("Nhập số thứ tự cần xóa: ")) - 1)
+        elif choice == "0":
+            break
+        else:
+            print("Lựa chọn không hợp lệ.")
+
 if __name__ == "__main__":
-    add_task("Học quy trình Git & GitHub")
-    add_task("Hoàn thành bài tập 4 nhánh")
-    complete_task(0)
-    list_tasks()
+    main()
